@@ -17,6 +17,7 @@ Fetched on **24 November 2026, about 15:40 Asia/Riyadh (UTC+3)**, unless a sourc
 | Path | Role |
 | --- | --- |
 | `assets/data/candidate/` | Licensed mutashabihat samples, still pending scholarly approval |
+| `assets/data/tafsir/muyassar/` | Official التفسير الميسر file from QuranEnc (unmodified ZIP; checksum source). Not review data: no status cycle |
 | `assets/data/tanzil/` | Official Tanzil Quran text and metadata (unmodified; checksum source) |
 | `assets/fonts/amiri-quran/` | **Primary** Quran font (SIL OFL 1.1) |
 | `assets/fonts/digitalkhatt-madina/` | Optional OFL alternative Quran font |
@@ -139,6 +140,39 @@ A later checksum test should hash `assets/data/tanzil/quran-uthmani.xml` (SHA-25
 
 ---
 
+## 4b. التفسير الميسر (Tafsir al-Muyassar) — QuranEnc.com (QMT-50)
+
+- **Publisher (scholarly):** مجمع الملك فهد لطباعة المصحف الشريف (King Fahd Complex for the Printing of the Holy Quran)
+- **Source:** QuranEnc.com, key `arabic_moyassar`
+- **URL:** https://quranenc.com/downloads/sqlite/arabic_moyassar.zip
+- **Version:** **V1.0.0** (published on QuranEnc.com 15/02/2017). The SQLite file has no version field, so the version is recorded by hand in `src/data/tafsir/muyassar/meta.json`.
+- **Fetched:** 30 November 2026, about 20:15 Asia/Riyadh (UTC+3)
+- **Files:**
+  - `assets/data/tafsir/muyassar/arabic_moyassar.zip`: official, unmodified (817,562 bytes). SHA-256 `049132bb6f4671250c7f23104dad26e34e6de71c2e279699fb0312519e5a7833`
+  - Inside it, `arabic_moyassar.sqlite` (2,719,744 bytes). SHA-256 `fc13633092c980060a7bcf2b558e88bd276df6c801d8de53f96355ee9e6310c8`
+  - Table `translations(id, sura, aya, translation, footnotes)`: **6,236 rows**. `footnotes` is empty in every row.
+- **Bundled as:** `src/data/tafsir/muyassar/sNNN.json`, one file per surah, made by `npm run build:tafsir` (`scripts/build-tafsir-data.mjs`).
+  - Each file holds the text exactly as stored: no trimming or normalising, and the 36 line breaks are kept.
+  - A surah is loaded only when one of its ayahs is opened.
+  - `meta.json` records the source, version, attribution, checksums and the text SHA-256 `c9edf98909159f0971127e19b536dc3c967345b1eeaa77ce363277c7cbf0fe65`.
+  - `src/data/__tests__/tafsir-muyassar.test.ts` re-reads the official ZIP and checks every row against the bundle.
+- **Kept apart from the mutashabihat data:** it has its own folder and module (`src/data/tafsir/`), no draft/review status, and appears the same in every build flavor.
+- **Terms of use (QuranEnc.com):** the content may be downloaded and republished under these conditions:
+  1. No modification, addition or deletion. The text is bundled verbatim, and the test enforces it.
+  2. Clearly credit the publisher and the source (QuranEnc.com).
+  3. State the version number when republishing (V1.0.0).
+  4. Keep the version information that comes with the document. It is kept in `meta.json` and the official ZIP is kept unmodified.
+  5. Send any remarks on the translation to the source (QuranEnc.com).
+  6. Update to new versions as the source releases them: re-download, run `npm run build:tafsir`, and update the version and checksums.
+  7. No ads that are unfitting for the meanings of the Quran. The app shows no ads.
+- **Attribution shown in the app** (under the tafsir on the ayah screen, and on the Sources screen):
+
+  «التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف. المصدر: QuranEnc.com، الإصدار V1.0.0»
+
+- **Bundle-size impact** (`expo export --platform ios`, Hermes bytecode): beta 4.02 MB → 6.18 MB (+2.16 MB; gzip 1.45 → 2.06 MB, +0.61 MB); review 6.59 MB → 8.75 MB (+2.16 MB).
+
+---
+
 ## 5. Fonts
 
 ### Primary: Amiri Quran (SIL OFL 1.1)
@@ -182,6 +216,6 @@ A later checksum test should hash `assets/data/tanzil/quran-uthmani.xml` (SHA-25
 
 Approximate on-disk totals after import:
 
-- `assets/data/`: 8.9 MB (candidate 7.4 MB, Tanzil 1.5 MB)
+- `assets/data/`: 9.7 MB (candidate 7.4 MB, Tanzil 1.5 MB, التفسير الميسر ZIP 0.8 MB); bundled tafsir JSON `src/data/tafsir/muyassar/` 2.5 MB
 - `assets/fonts/`: 2.8 MB (Amiri Quran 304 KB, DigitalKhatt Madina 2.5 MB)
 - Combined data + fonts: about **11.7 MB**, which is reasonable for the repo. Do not Metro-bundle the 42 MB uncompressed Quranpedia dump.

@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { AnaloguesSection } from '@/components/analogues-section';
 import { AyahText } from '@/components/ayah-text';
+import { TafsirSection } from '@/components/tafsir-section';
 import { Card, LinkRow, Muted, Screen, Title } from '@/components/ui';
 import { colors, spacing } from '@/config/theme';
 import { getQuranRepository } from '@/data';
@@ -37,6 +38,8 @@ export default function AyahScreen() {
         <AyahText ayah={ayah} size="large" testID="ayah-text" />
         <Muted>{`الجزء ${toArabicDigits(ayah.juz)} · الصفحة ${toArabicDigits(ayah.page)} (مصحف المدينة)`}</Muted>
       </Card>
+
+      <TafsirSection key={`tafsir-${ayah.id}`} ayahId={ayah.id} />
 
       <AnaloguesSection key={ayah.id} ayahId={ayah.id} />
 

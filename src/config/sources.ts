@@ -2,7 +2,7 @@
  * Attribution shown on the Sources screen (QMT-24). Keep in sync with DATA_SOURCES.md.
  */
 export type SourceAttribution = {
-  key: 'tanzil' | 'quranpedia' | 'waqar144' | 'hifzlink' | 'amiri';
+  key: 'tanzil' | 'muyassar' | 'quranpedia' | 'waqar144' | 'hifzlink' | 'amiri';
   title: string;
   role: string;
   license: string;
@@ -23,6 +23,19 @@ export const SOURCES: SourceAttribution[] = [
       'المصدر: Tanzil Project — tanzil.net',
       'يُعرَض النص كما هو من غير أي تعديل، وفق شروط الترخيص.',
       'Tanzil Quran Text (Uthmani, Version 1.1) — Copyright (C) 2007-2026 Tanzil Project.',
+    ],
+  },
+  {
+    key: 'muyassar',
+    title: 'التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف',
+    role: 'تفسير الآيات في شاشة الآية (نص كامل مجمَّع في التطبيق، يعمل دون اتصال)',
+    license: 'شروط استخدام QuranEnc.com (إعادة النشر مسموحة بالضوابط أدناه)',
+    url: 'https://quranenc.com/',
+    lines: [
+      'التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف. المصدر: QuranEnc.com، الإصدار V1.0.0',
+      'يُعرَض النص كما هو من غير تعديل أو إضافة أو حذف، ومن غير إعلانات.',
+      'الملف الرسمي: https://quranenc.com/downloads/sqlite/arabic_moyassar.zip (المفتاح arabic_moyassar).',
+      'للملاحظات على التفسير يُرجى مراسلة المصدر QuranEnc.com.',
     ],
   },
   {
