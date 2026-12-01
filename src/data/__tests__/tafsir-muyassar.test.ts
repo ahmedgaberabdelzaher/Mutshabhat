@@ -12,7 +12,7 @@ import { getSurahTafsir, getTafsir, TAFSIR_ATTRIBUTION, TAFSIR_MUYASSAR } from '
 type Row = { id: number; sura: number; aya: number; translation: string; footnotes: string | null };
 const ROOT = path.resolve(__dirname, '../../..');
 const ZIP = path.join(ROOT, 'assets/data/tafsir/muyassar/arabic_moyassar.zip');
-const ATTRIBUTION = 'التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف. المصدر: QuranEnc.com، الإصدار V1.0.0';
+const ATTRIBUTION = 'التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف. المصدر: موقع QuranEnc، الإصدار V1.0.0';
 
 const source = JSON.parse(
   execFileSync(

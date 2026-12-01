@@ -1,6 +1,10 @@
 export const colors = {
   background: '#FBF8F1',
   surface: '#FFFFFF',
+  /** Segmented controls / tab tracks (Figma bg/surface-2). */
+  surface2: '#F3EEE2',
+  /** Bottom-sheet backdrop (Figma bg/scrim). */
+  scrim: 'rgba(31, 27, 22, 0.6)',
   border: '#E6DFCF',
   text: '#1F1B16',
   textMuted: '#6B6255',

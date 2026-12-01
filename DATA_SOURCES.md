@@ -165,9 +165,11 @@ A later checksum test should hash `assets/data/tanzil/quran-uthmani.xml` (SHA-25
   5. Send any remarks on the translation to the source (QuranEnc.com).
   6. Update to new versions as the source releases them: re-download, run `npm run build:tafsir`, and update the version and checksums.
   7. No ads that are unfitting for the meanings of the Quran. The app shows no ads.
-- **Attribution shown in the app** (under the tafsir on the ayah screen, and on the Sources screen):
+- **Attribution shown in the app** (under the tafsir text in the tafsir sheet, in copied text, and on the Sources screen). Wording is exactly QMT-51 AC6:
 
-  «التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف. المصدر: QuranEnc.com، الإصدار V1.0.0»
+  «التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف. المصدر: موقع QuranEnc، الإصدار V1.0.0»
+
+- **How it is shown (QMT-51, revised):** on the ayah screen the tafsir is collapsed by default, as one card below the last analogue card (title, «عرض التفسير», and one line of text). Tapping it, or the «التفسير» button on an analogue card, opens a bottom sheet (`src/components/tafsir/`). The sheet has a switch between the opened ayah and the analogue in context, font size buttons, and «نسخ» (copies reference, text and attribution). The panel inside the sheet (`TafsirPanel`) is reusable for the planned «التفسير» tab (QMT-56). Deep link: `/ayah/2/58?tafsir=7:161` opens the sheet with that ayah selected.
 
 - **Bundle-size impact** (`expo export --platform ios`, Hermes bytecode): beta 4.02 MB → 6.18 MB (+2.16 MB; gzip 1.45 → 2.06 MB, +0.61 MB); review 6.59 MB → 8.75 MB (+2.16 MB).
 
