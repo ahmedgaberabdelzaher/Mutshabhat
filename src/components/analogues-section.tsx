@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AnalogueCard } from '@/components/analogue-card';
@@ -6,7 +6,7 @@ import { ScopeToggle } from '@/components/scope-toggle';
 import { SimilarityToggle } from '@/components/similarity-toggle';
 import { Muted, Title } from '@/components/ui';
 import { spacing } from '@/config/theme';
-import { getMutashabihatRepository, type Scope } from '@/data';
+import { getMutashabihatRepository, type Analogue, type Scope } from '@/data';
 import type { SimilarityType } from '@/domain/mutashabihat';
 import type { AyahId } from '@/domain/quran';
 import { toArabicDigits } from '@/lib/arabic-digits';
@@ -17,7 +17,17 @@ import { toArabicDigits } from '@/lib/arabic-digits';
  *   lafzi/semantic filter (semantic pairs are hidden by default).
  * Beta/production → approved lafzi analogues only (filtered in the repository).
  */
-export function AnaloguesSection({ ayahId }: { ayahId: AyahId }) {
+export function AnaloguesSection({
+  ayahId,
+  onOpenTafsir,
+  footer,
+}: {
+  ayahId: AyahId;
+  /** «التفسير» button on each analogue card (QMT-51). */
+  onOpenTafsir?: (analogue: Analogue) => void;
+  /** Rendered under the comparison with the analogues currently listed (e.g. the collapsed tafsir, QMT-51). */
+  footer?: (analogues: Analogue[]) => ReactNode;
+}) {
   const repo = getMutashabihatRepository();
   const review = repo.policy.flavor === 'review';
   const [scope, setScope] = useState<Scope>('all');
@@ -46,8 +56,16 @@ export function AnaloguesSection({ ayahId }: { ayahId: AyahId }) {
             : 'لا توجد نظائر معتمدة لهذه الآية بعد.'}
         </Muted>
       ) : (
-        analogues.map((a) => <AnalogueCard key={a.ayahId} analogue={a} showBadge={repo.policy.showStatusBadge} />)
+        analogues.map((a) => (
+          <AnalogueCard
+            key={a.ayahId}
+            analogue={a}
+            showBadge={repo.policy.showStatusBadge}
+            onOpenTafsir={onOpenTafsir}
+          />
+        ))
       )}
+      {footer ? footer(analogues) : null}
     </View>
   );
 }
