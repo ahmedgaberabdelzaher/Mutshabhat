@@ -1,5 +1,5 @@
 import { Link } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AyahText } from '@/components/ayah-text';
 import { ListTitleText } from '@/components/list-title';
@@ -12,7 +12,7 @@ import type { Ayah } from '@/domain/quran';
 import { fallbackTitle, pairTitle } from '@/domain/title';
 import { toArabicDigits } from '@/lib/arabic-digits';
 
-type Props = { analogue: Analogue; showBadge: boolean };
+type Props = { analogue: Analogue; showBadge: boolean; onOpenTafsir?: (analogue: Analogue) => void };
 
 function refOf(ayahs: Ayah[]) {
   const first = ayahs[0];
@@ -69,7 +69,7 @@ function RuleInfo({ rule, showBadge, testID }: { rule?: HighlightRule; showBadge
 }
 
 /** One analogue of the opened ayah (QMT-25) with data-driven difference highlighting (QMT-26). */
-export function AnalogueCard({ analogue, showBadge }: Props) {
+export function AnalogueCard({ analogue, showBadge, onOpenTafsir }: Props) {
   const quran = getQuranRepository();
   const rule = getMutashabihatRepository().getHighlightRule(analogue.selfAyahIds[0], analogue.ayahId);
   const self = analogue.selfAyahIds.map((id) => quran.getAyah(id)!);
@@ -126,11 +126,31 @@ export function AnalogueCard({ analogue, showBadge }: Props) {
         ) : null}
       </View>
       {g.note ? <Text style={styles.note}>{g.note}</Text> : null}
+      {onOpenTafsir ? (
+        <Pressable
+          style={styles.tafsirButton}
+          onPress={() => onOpenTafsir(analogue)}
+          accessibilityRole="button"
+          testID={`analogue-tafsir-${analogue.ayahId}`}>
+          <Text style={styles.tafsirButtonText}>التفسير</Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  tafsirButton: {
+    alignSelf: 'flex-start',
+    height: 40,
+    paddingHorizontal: 14,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    justifyContent: 'center',
+  },
+  tafsirButtonText: { fontSize: 14, fontWeight: '600', color: colors.primary },
   card: {
     backgroundColor: colors.surface,
     borderRadius: 14,

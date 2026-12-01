@@ -23,7 +23,7 @@ const outDir = path.join(root, 'src/data/tafsir/muyassar');
 const meta = JSON.parse(readFileSync(path.join(root, 'src/data/generated/quran-meta.json'), 'utf8'));
 
 export const VERSION = 'V1.0.0';
-export const ATTRIBUTION = 'التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف. المصدر: QuranEnc.com، الإصدار V1.0.0';
+export const ATTRIBUTION = 'التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف. المصدر: موقع QuranEnc، الإصدار V1.0.0';
 /** Canonical serialisation of the source rows; its SHA-256 is stored in meta.json and re-checked by the tests. */
 export const canonical = (rows) => JSON.stringify(rows.map((r) => [r.sura, r.aya, r.translation, r.footnotes ?? '']));
 
