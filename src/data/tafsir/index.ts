@@ -13,8 +13,23 @@ export type TafsirMeta = typeof META;
 export type TafsirEntry = { ayahId: AyahId; text: string };
 
 export const TAFSIR_MUYASSAR: TafsirMeta = META;
-/** Exact attribution required by QuranEnc's terms (QMT-50 AC2 / QMT-51 AC4). */
+/** Exact attribution text decided by the PO (QMT-51), as stored in meta.json (no bidi control characters). */
 export const TAFSIR_ATTRIBUTION = META.attribution;
+
+const FSI = '\u2068'; // FIRST STRONG ISOLATE
+const PDI = '\u2069'; // POP DIRECTIONAL ISOLATE
+const BREAK_AFTER = 'الشريف. ';
+const breakAt = TAFSIR_ATTRIBUTION.indexOf(BREAK_AFTER) + BREAK_AFTER.length;
+/**
+ * The attribution as displayed: two lines, the only allowed break being after «الشريف.», and the domain wrapped in a
+ * bidi isolate so «QuranEnc.com» never splits or reorders inside the Arabic line.
+ */
+export const TAFSIR_ATTRIBUTION_LINES: readonly [string, string] = [
+  TAFSIR_ATTRIBUTION.slice(0, breakAt).trimEnd(),
+  TAFSIR_ATTRIBUTION.slice(breakAt).replace('QuranEnc.com', `${FSI}QuranEnc.com${PDI}`),
+];
+/** Single-string display text (used by «نسخ»): the two lines joined by a space, domain isolated. */
+export const TAFSIR_ATTRIBUTION_DISPLAY = TAFSIR_ATTRIBUTION_LINES.join(' ');
 
 const cache = new Map<number, string[]>();
 

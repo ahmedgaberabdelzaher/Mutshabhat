@@ -11,7 +11,12 @@ const SourcesScreen = require('@/app/sources').default;
 const { getTafsir } = require('@/data/tafsir');
 /* eslint-enable @typescript-eslint/no-require-imports */
 
-const ATTRIBUTION = 'التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف. المصدر: موقع QuranEnc، الإصدار V1.0.0';
+// Exact display text decided by the PO (QMT-51); the domain is bidi-isolated (U+2068 … U+2069) on screen and in copies.
+const ATTRIBUTION =
+  'التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف. المصدر: موسوعة القرآن الكريم المترجمة (QuranEnc.com)، الإصدار ١٫٠٫٠';
+const LINE_1 = 'التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف.';
+const LINE_2 = 'المصدر: موسوعة القرآن الكريم المترجمة (\u2068QuranEnc.com\u2069)، الإصدار ١٫٠٫٠';
+const DISPLAY = `${LINE_1} ${LINE_2}`;
 const open = (url: string) => renderRouter({ 'ayah/[surah]/[ayah]': AyahScreen }, { initialUrl: url });
 
 /** testIDs in render order (depth-first), to check where the collapsed section sits. */
@@ -49,7 +54,9 @@ describe('التفسير الميسر on the ayah screen — review build (QMT-5
     expect(screen.getByTestId('tafsir-switch-2:2')).toHaveTextContent('البقرة ٢ · المفتوحة');
     expect(screen.getByTestId('tafsir-switch-2:2').props.accessibilityState).toMatchObject({ selected: true });
     expect(screen.getByTestId('tafsir-switch-27:2')).toHaveTextContent('النمل ٢ · النظير');
-    expect(screen.getByTestId('tafsir-attribution')).toHaveTextContent(ATTRIBUTION, { exact: true });
+    expect(screen.getByTestId('tafsir-attribution-line-1')).toHaveTextContent(LINE_1, { exact: true });
+    expect(screen.getByTestId('tafsir-attribution-line-2')).toHaveTextContent(LINE_2, { exact: true });
+    expect(screen.getByTestId('tafsir-attribution').props.accessibilityLabel).toBe(DISPLAY);
 
     await fireEvent.press(screen.getByTestId('tafsir-switch-27:2'));
     expect(screen.getByTestId('tafsir-text-27:2').props.children).toBe(getTafsir('27:2').text);
@@ -84,14 +91,15 @@ describe('التفسير الميسر on the ayah screen — review build (QMT-5
     await fireEvent.press(screen.getByTestId('tafsir-font-smaller'));
     expect(size()).toBe(14);
     await fireEvent.press(screen.getByTestId('tafsir-copy'));
-    expect(Clipboard.setStringAsync).toHaveBeenCalledWith(`البقرة ٢\n${getTafsir('2:2').text}\n\n${ATTRIBUTION}`);
+    expect(Clipboard.setStringAsync).toHaveBeenCalledWith(`البقرة ٢\n${getTafsir('2:2').text}\n\n${DISPLAY}`);
     expect(screen.getByTestId('tafsir-copy')).toHaveTextContent('تم النسخ');
   });
 
   it('credits the tafsir on the sources screen', async () => {
     const screen = await renderRouter({ sources: SourcesScreen }, { initialUrl: '/sources' });
     expect(screen.getByTestId('source-link-muyassar')).toHaveTextContent('https://quranenc.com/');
-    expect(screen.getByText(ATTRIBUTION)).toBeTruthy();
+    expect(screen.getByText(LINE_1)).toBeTruthy();
+    expect(screen.getByText(LINE_2)).toBeTruthy();
   });
 });
 
