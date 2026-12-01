@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors, spacing } from '@/config/theme';
 import { getQuranRepository } from '@/data';
-import { getTafsir, TAFSIR_ATTRIBUTION } from '@/data/tafsir';
+import { getTafsir, TAFSIR_ATTRIBUTION_DISPLAY, TAFSIR_ATTRIBUTION_LINES } from '@/data/tafsir';
 import type { AyahId } from '@/domain/quran';
 import { toArabicDigits } from '@/lib/arabic-digits';
 
@@ -54,7 +54,7 @@ export function TafsirPanel({
 
   const copy = async () => {
     const body = entries.map((e) => (entries.length > 1 ? `(${tafsirRef([e.id])}) ${e.text}` : e.text)).join('\n');
-    await Clipboard.setStringAsync(`${tafsirRef(current.ayahIds)}\n${body}\n\n${TAFSIR_ATTRIBUTION}`);
+    await Clipboard.setStringAsync(`${tafsirRef(current.ayahIds)}\n${body}\n\n${TAFSIR_ATTRIBUTION_DISPLAY}`);
     setCopied(true);
   };
 
@@ -101,9 +101,20 @@ export function TafsirPanel({
       ))}
 
       <View style={styles.divider} />
-      <Text style={styles.attribution} testID="tafsir-attribution">
-        {TAFSIR_ATTRIBUTION}
-      </Text>
+      {/* Two lines so the only break is after «الشريف.»; each line shrinks slightly rather than wrap again. */}
+      <View testID="tafsir-attribution" accessible accessibilityLabel={TAFSIR_ATTRIBUTION_DISPLAY}>
+        {TAFSIR_ATTRIBUTION_LINES.map((line, i) => (
+          <Text
+            key={i}
+            style={styles.attribution}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.75}
+            testID={`tafsir-attribution-line-${i + 1}`}>
+            {line}
+          </Text>
+        ))}
+      </View>
 
       <View style={styles.actions}>
         <ActionButton

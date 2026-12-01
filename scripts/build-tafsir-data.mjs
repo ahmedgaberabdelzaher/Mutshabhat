@@ -23,7 +23,8 @@ const outDir = path.join(root, 'src/data/tafsir/muyassar');
 const meta = JSON.parse(readFileSync(path.join(root, 'src/data/generated/quran-meta.json'), 'utf8'));
 
 export const VERSION = 'V1.0.0';
-export const ATTRIBUTION = 'التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف. المصدر: موقع QuranEnc، الإصدار V1.0.0';
+// Display attribution decided by the PO (QMT-51). Version stays V1.0.0 in the data; only the display uses ١٫٠٫٠.
+export const ATTRIBUTION = 'التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف. المصدر: موسوعة القرآن الكريم المترجمة (QuranEnc.com)، الإصدار ١٫٠٫٠';
 /** Canonical serialisation of the source rows; its SHA-256 is stored in meta.json and re-checked by the tests. */
 export const canonical = (rows) => JSON.stringify(rows.map((r) => [r.sura, r.aya, r.translation, r.footnotes ?? '']));
 

@@ -7,12 +7,20 @@ import { createHash } from 'crypto';
 import path from 'path';
 
 import { getQuranRepository } from '@/data';
-import { getSurahTafsir, getTafsir, TAFSIR_ATTRIBUTION, TAFSIR_MUYASSAR } from '@/data/tafsir';
+import {
+  getSurahTafsir,
+  getTafsir,
+  TAFSIR_ATTRIBUTION,
+  TAFSIR_ATTRIBUTION_DISPLAY,
+  TAFSIR_ATTRIBUTION_LINES,
+  TAFSIR_MUYASSAR,
+} from '@/data/tafsir';
 
 type Row = { id: number; sura: number; aya: number; translation: string; footnotes: string | null };
 const ROOT = path.resolve(__dirname, '../../..');
 const ZIP = path.join(ROOT, 'assets/data/tafsir/muyassar/arabic_moyassar.zip');
-const ATTRIBUTION = 'التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف. المصدر: موقع QuranEnc، الإصدار V1.0.0';
+const ATTRIBUTION =
+  'التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف. المصدر: موسوعة القرآن الكريم المترجمة (QuranEnc.com)، الإصدار ١٫٠٫٠';
 
 const source = JSON.parse(
   execFileSync(
@@ -82,6 +90,18 @@ describe('التفسير الميسر bundle (QMT-50)', () => {
     expect(TAFSIR_MUYASSAR.source).toBe('QuranEnc.com');
     expect(TAFSIR_MUYASSAR.publisher).toBe('مجمع الملك فهد لطباعة المصحف الشريف');
     expect(TAFSIR_ATTRIBUTION).toBe(ATTRIBUTION);
+  });
+
+  it('displays the attribution in two lines, broken only after «الشريف.», with the domain bidi-isolated', () => {
+    expect(TAFSIR_ATTRIBUTION_LINES).toEqual([
+      'التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف.',
+      'المصدر: موسوعة القرآن الكريم المترجمة (\u2068QuranEnc.com\u2069)، الإصدار ١٫٠٫٠',
+    ]);
+    expect(TAFSIR_ATTRIBUTION_DISPLAY.replace(/[\u2068\u2069]/g, '')).toBe(ATTRIBUTION);
+    // Arabic numerals in the display only; the data keeps V1.0.0.
+    expect(TAFSIR_ATTRIBUTION).toContain('١٫٠٫٠');
+    expect(TAFSIR_ATTRIBUTION).not.toContain('V1.0.0');
+    expect(TAFSIR_MUYASSAR.version).toBe('V1.0.0');
   });
 
   it('is not review data: no status / review cycle', () => {

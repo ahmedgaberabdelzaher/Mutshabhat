@@ -32,7 +32,8 @@ export const SOURCES: SourceAttribution[] = [
     license: 'شروط استخدام QuranEnc.com (إعادة النشر مسموحة بالضوابط أدناه)',
     url: 'https://quranenc.com/',
     lines: [
-      'التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف. المصدر: موقع QuranEnc، الإصدار V1.0.0',
+      'التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف.',
+      'المصدر: موسوعة القرآن الكريم المترجمة (\u2068QuranEnc.com\u2069)، الإصدار ١٫٠٫٠',
       'يُعرَض النص كما هو من غير تعديل أو إضافة أو حذف، ومن غير إعلانات.',
       'الملف الرسمي: https://quranenc.com/downloads/sqlite/arabic_moyassar.zip (المفتاح arabic_moyassar).',
       'للملاحظات على التفسير يُرجى مراسلة المصدر QuranEnc.com.',
