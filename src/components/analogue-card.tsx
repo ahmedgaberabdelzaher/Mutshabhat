@@ -83,7 +83,11 @@ export function AnalogueCard({ analogue, showBadge }: Props) {
 
   return (
     <View style={styles.card} testID={`analogue-${analogue.ayahId}`}>
-      <ListTitleText title={title} similarityType={analogue.similarityType} testID={`title-analogue-${analogue.ayahId}`} />
+      <ListTitleText
+        title={title}
+        similarityType={analogue.similarityType}
+        testID={`title-analogue-${analogue.ayahId}`}
+      />
       <View style={styles.head}>
         <Link
           href={{ pathname: '/ayah/[surah]/[ayah]', params: { surah: String(first.surah), ayah: String(first.ayah) } }}
@@ -93,7 +97,13 @@ export function AnalogueCard({ analogue, showBadge }: Props) {
         {showBadge ? <StatusBadge status={analogue.status} testID={`analogue-status-${analogue.ayahId}`} /> : null}
       </View>
       {other.map((a) => (
-        <AyahText key={a.id} ayah={a} testID={`analogue-text-${a.id}`} ranges={otherHl.ranges} letters={otherHl.letters} />
+        <AyahText
+          key={a.id}
+          ayah={a}
+          testID={`analogue-text-${a.id}`}
+          ranges={otherHl.ranges}
+          letters={otherHl.letters}
+        />
       ))}
 
       <View style={styles.compare}>
@@ -113,10 +123,8 @@ export function AnalogueCard({ analogue, showBadge }: Props) {
       <RuleInfo rule={rule} showBadge={showBadge} testID={`rule-${analogue.ayahId}`} />
 
       <View style={styles.tags}>
-        {analogue.sources.map((s) => (
-          <Tag key={s} label={`المصدر: ${SOURCE_LABELS[s]}`} />
-        ))}
-        {analogue.pilot ? <Tag label="عيّنة اللجنة" testID={`analogue-pilot-${analogue.ayahId}`} /> : null}
+        {showBadge ? analogue.sources.map((s) => <Tag key={s} label={`المصدر: ${SOURCE_LABELS[s]}`} />) : null}
+        {showBadge && analogue.pilot ? <Tag label="عيّنة اللجنة" testID={`analogue-pilot-${analogue.ayahId}`} /> : null}
         {g.type ? <Tag label={g.type} /> : null}
         {showBadge ? (
           <SimilarityBadge
@@ -125,7 +133,7 @@ export function AnalogueCard({ analogue, showBadge }: Props) {
           />
         ) : null}
       </View>
-      {g.note ? <Text style={styles.note}>{g.note}</Text> : null}
+      {showBadge && g.note ? <Text style={styles.note}>{g.note}</Text> : null}
     </View>
   );
 }

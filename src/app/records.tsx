@@ -76,11 +76,11 @@ function RecordRowView({
           testID={`title-record-${row.id}`}
         />
         <View style={styles.badges}>
-          {showBadge ? row.statuses.map((s) => <StatusBadge key={s} status={s} testID={`status-${row.id}-${s}`} />) : null}
-          {row.sources.map((s) => (
-            <Tag key={s} label={SOURCE_LABELS[s]} />
-          ))}
-          {row.pilot ? <Tag label="عيّنة اللجنة" /> : null}
+          {showBadge
+            ? row.statuses.map((s) => <StatusBadge key={s} status={s} testID={`status-${row.id}-${s}`} />)
+            : null}
+          {showBadge ? row.sources.map((s) => <Tag key={s} label={SOURCE_LABELS[s]} />) : null}
+          {showBadge && row.pilot ? <Tag label="عيّنة اللجنة" /> : null}
           {showBadge ? <SimilarityBadge type={row.similarityType} testID={`type-${row.id}`} /> : null}
         </View>
         <Text style={styles.refs} testID={`refs-${row.id}`}>
@@ -89,7 +89,7 @@ function RecordRowView({
         {row.ayahIds.length > 2 ? (
           <Text style={styles.note}>{`${toArabicDigits(row.ayahIds.length)} مواضع`}</Text>
         ) : null}
-        {note ? (
+        {showBadge && note ? (
           <Text style={styles.note} numberOfLines={2}>
             {note}
           </Text>

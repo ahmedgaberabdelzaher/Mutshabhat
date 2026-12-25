@@ -64,9 +64,11 @@ function PositionRow({ position, showBadge }: { position: Position; showBadge: b
           <Text style={styles.ref}>{`${ayah.surahName} ${toArabicDigits(ayah.ayah)}`}</Text>
           <Text style={styles.count}>{`${toArabicDigits(position.analogueCount)} نظير`}</Text>
         </View>
-        {showBadge || position.pilot ? (
+        {showBadge ? (
           <View style={styles.badges}>
-            {showBadge ? position.statuses.map((s) => <StatusBadge key={s} status={s} />) : null}
+            {position.statuses.map((s) => (
+              <StatusBadge key={s} status={s} />
+            ))}
             {position.pilot ? <Tag label="عيّنة اللجنة" /> : null}
           </View>
         ) : null}

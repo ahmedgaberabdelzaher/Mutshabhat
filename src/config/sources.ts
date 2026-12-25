@@ -66,3 +66,21 @@ export const SOURCES: SourceAttribution[] = [
     lines: ['Amiri Quran font by Khaled Hosny / aliftype.'],
   },
 ];
+
+/** Sources of the mutashabihat candidate data: shown in review, and in beta/production only if approved records from them ship. */
+export const CANDIDATE_SOURCE_KEYS: readonly SourceAttribution['key'][] = ['quranpedia', 'waqar144', 'hifzlink'];
+
+/**
+ * Sources credited on the Sources screen for a build:
+ *  - review: every source;
+ *  - beta/production: the core sources (Tanzil, the font) plus a candidate source only when the bundled
+ *    (approved-only) dataset actually contains records from it.
+ */
+export function sourcesForFlavor(
+  flavor: 'review' | 'beta' | 'production',
+  bundledMutashabihatSources: Iterable<string>,
+): SourceAttribution[] {
+  if (flavor === 'review') return SOURCES;
+  const present = new Set(bundledMutashabihatSources);
+  return SOURCES.filter((s) => !CANDIDATE_SOURCE_KEYS.includes(s.key) || present.has(s.key));
+}
