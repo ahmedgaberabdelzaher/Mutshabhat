@@ -5,7 +5,7 @@ import { StyleSheet, Text, TextInput } from 'react-native';
 import { FlavorBanner } from '@/components/flavor-banner';
 import { Button, Card, LinkRow, Muted, Screen, Title } from '@/components/ui';
 import { colors, spacing } from '@/config/theme';
-import { getQuranRepository } from '@/data';
+import { getMutashabihatRepository, getQuranRepository } from '@/data';
 import { parseAyahInput } from '@/lib/parse-ayah-input';
 
 export default function HomeScreen() {
@@ -44,10 +44,27 @@ export default function HomeScreen() {
       <Title>تصفّح المواضع</Title>
       <LinkRow href="/browse/surah" title="بالسورة" subtitle="مواضع المتشابهات في سورة" testID="browse-surah" />
       <LinkRow href="/browse/juz" title="بالجزء" subtitle="مواضع المتشابهات في جزء" testID="browse-juz" />
-      <LinkRow href="/browse/page" title="بالصفحة" subtitle="مواضع المتشابهات في صفحة من مصحف المدينة" testID="browse-page" />
-      <LinkRow href="/records" title="سجلات المتشابهات" subtitle="كل سجل مع حالته ومصدره" testID="records-link" />
+      <LinkRow
+        href="/browse/page"
+        title="بالصفحة"
+        subtitle="مواضع المتشابهات في صفحة من مصحف المدينة"
+        testID="browse-page"
+      />
+      <LinkRow
+        href="/records"
+        title="سجلات المتشابهات"
+        subtitle={
+          getMutashabihatRepository().policy.flavor === 'review' ? 'كل سجل مع حالته ومصدره' : 'كل متشابه مع مواضعه'
+        }
+        testID="records-link"
+      />
       <LinkRow href="/quran" title="فهرس السور" subtitle="تصفّح نص المصحف سورةً سورة" />
-      <LinkRow href="/sources" title="المصادر والإسناد" subtitle="تنزيل (CC BY 3.0) ومصادر المتشابهات والخط" testID="sources-link" />
+      <LinkRow
+        href="/sources"
+        title="المصادر والإسناد"
+        subtitle="تنزيل (CC BY 3.0) ومصادر المتشابهات والخط"
+        testID="sources-link"
+      />
       <Muted>نص المصحف من مشروع تنزيل (tanzil.net) برخصة CC BY 3.0، من غير أي تعديل.</Muted>
     </Screen>
   );

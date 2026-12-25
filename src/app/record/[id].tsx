@@ -20,6 +20,8 @@ export default function RecordScreen() {
   const repo = getMutashabihatRepository();
   const quran = getQuranRepository();
   const review = repo.policy.flavor === 'review';
+  // Review-only metadata: pilot tag, per-record sources and notes are hidden in beta/production.
+  const showReviewMeta = repo.policy.showStatusBadge;
   const scope: Scope = params.scope === 'pilot' ? 'pilot' : 'all';
   const similarity: SimilarityType = review && params.similarity === 'semantic' ? 'semantic' : 'lafzi';
   const row = repo.getRecordRows(scope, similarity).find((r) => r.groups.some((g) => g.id === params.id));
@@ -43,7 +45,7 @@ export default function RecordScreen() {
         <ListTitleText title={title} similarityType={row.similarityType} testID="record-title" />
         <View style={styles.badges}>
           {repo.policy.showStatusBadge ? row.statuses.map((s) => <StatusBadge key={s} status={s} />) : null}
-          {row.pilot ? <Tag label="عيّنة اللجنة" /> : null}
+          {showReviewMeta && row.pilot ? <Tag label="عيّنة اللجنة" /> : null}
           {repo.policy.showStatusBadge ? <SimilarityBadge type={row.similarityType} /> : null}
         </View>
       </View>
@@ -59,19 +61,21 @@ export default function RecordScreen() {
           </Pressable>
         </Link>
       ))}
-      <Title>{`المصادر (${toArabicDigits(row.groups.length)})`}</Title>
-      {row.groups.map((g) => (
-        <View key={g.id} style={styles.source} testID={`record-source-${g.id}`}>
-          <View style={styles.badges}>
-            {(g.attributions ?? [{ name: g.source.name, groupId: g.id }]).map((x) => (
-              <Tag key={x.groupId} label={SOURCE_LABELS[x.name]} />
-            ))}
-            {repo.policy.showStatusBadge ? <StatusBadge status={g.status} /> : null}
-          </View>
-          <Text style={styles.refs}>{g.members.map((m) => refLabel(m.ayahId)).join(' · ')}</Text>
-          {g.note ? <Muted>{g.note}</Muted> : null}
-        </View>
-      ))}
+      {showReviewMeta ? <Title>{`المصادر (${toArabicDigits(row.groups.length)})`}</Title> : null}
+      {showReviewMeta
+        ? row.groups.map((g) => (
+            <View key={g.id} style={styles.source} testID={`record-source-${g.id}`}>
+              <View style={styles.badges}>
+                {(g.attributions ?? [{ name: g.source.name, groupId: g.id }]).map((x) => (
+                  <Tag key={x.groupId} label={SOURCE_LABELS[x.name]} />
+                ))}
+                {repo.policy.showStatusBadge ? <StatusBadge status={g.status} /> : null}
+              </View>
+              <Text style={styles.refs}>{g.members.map((m) => refLabel(m.ayahId)).join(' · ')}</Text>
+              {g.note ? <Muted>{g.note}</Muted> : null}
+            </View>
+          ))
+        : null}
     </Screen>
   );
 }

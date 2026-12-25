@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { SimilarityBadge } from '@/components/status-badge';
+import { APP_FLAVOR } from '@/config/flavor';
 import { ACTIVE_QURAN_FONT } from '@/config/fonts';
 import { colors, spacing } from '@/config/theme';
 import type { SimilarityType } from '@/domain/mutashabihat';
@@ -8,7 +9,7 @@ import type { ListTitle } from '@/domain/title';
 
 /**
  * Title of a mutashabihat list item: the similar word/phrase itself, in the Quran font (exact Tanzil text).
- * Fallback (no displayable shared part): the beginning of the ayah + «…» + the type badge.
+ * Fallback (no displayable shared part): the beginning of the ayah + «…» + the type badge (review build only).
  */
 export function ListTitleText({
   title,
@@ -29,7 +30,9 @@ export function ListTitleText({
         accessibilityRole="header">
         {fallback ? `${title.text} …` : title.text}
       </Text>
-      {fallback ? <SimilarityBadge type={similarityType} testID={testID ? `${testID}-type` : undefined} /> : null}
+      {fallback && APP_FLAVOR === 'review' ? (
+        <SimilarityBadge type={similarityType} testID={testID ? `${testID}-type` : undefined} />
+      ) : null}
     </View>
   );
 }
