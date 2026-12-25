@@ -3,17 +3,24 @@ import { StyleSheet, Text } from 'react-native';
 
 import { Body, Card, Muted, Screen, Title } from '@/components/ui';
 import { colors } from '@/config/theme';
-import { SOURCES } from '@/config/sources';
-import { getQuranRepository } from '@/data';
+import { sourcesForFlavor } from '@/config/sources';
+import { getMutashabihatRepository, getQuranRepository } from '@/data';
+import { sourcesOf } from '@/data/mutashabihat-repository';
 
 export default function SourcesScreen() {
   const tanzilNotice = getQuranRepository().sourceInfo.notice;
+  const repo = getMutashabihatRepository();
+  const review = repo.policy.flavor === 'review';
+  // Beta/production: only sources whose approved records are actually bundled (getGroups is policy-filtered).
+  const sources = sourcesForFlavor(repo.policy.flavor, repo.getGroups('all', 'any').flatMap(sourcesOf));
   return (
     <Screen>
-      <Muted>
-        بيانات المتشابهات في هذه النسخة مرشّحة للمراجعة، وليست معتمدة من اللجنة العلمية بعد.
-      </Muted>
-      {SOURCES.map((s) => (
+      {review ? (
+        <Muted testID="sources-review-disclaimer">
+          بيانات المتشابهات في هذه النسخة مرشّحة للمراجعة، وليست معتمدة من اللجنة العلمية بعد.
+        </Muted>
+      ) : null}
+      {sources.map((s) => (
         <Card key={s.key}>
           <Title>{s.title}</Title>
           <Muted>{s.role}</Muted>
