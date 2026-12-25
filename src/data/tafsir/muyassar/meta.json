@@ -1,0 +1,20 @@
+{
+  "key": "arabic_moyassar",
+  "title": "التفسير الميسر",
+  "publisher": "مجمع الملك فهد لطباعة المصحف الشريف",
+  "source": "QuranEnc.com",
+  "url": "https://quranenc.com/downloads/sqlite/arabic_moyassar.zip",
+  "siteUrl": "https://quranenc.com/",
+  "version": "V1.0.0",
+  "versionDate": "2017-02-15",
+  "versionNote": "Recorded by hand: the official SQLite file has no version field (QuranEnc.com lists V1.0.0, 15/02/2017).",
+  "attribution": "التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف. المصدر: موسوعة القرآن الكريم المترجمة (QuranEnc.com)، الإصدار ١٫٠٫٠",
+  "rows": 6236,
+  "footnotes": "empty for all rows in this version",
+  "zipSha256": "049132bb6f4671250c7f23104dad26e34e6de71c2e279699fb0312519e5a7833",
+  "sqliteFile": "arabic_moyassar.sqlite",
+  "sqliteSha256": "fc13633092c980060a7bcf2b558e88bd276df6c801d8de53f96355ee9e6310c8",
+  "sqliteBytes": 2719744,
+  "textSha256": "c9edf98909159f0971127e19b536dc3c967345b1eeaa77ce363277c7cbf0fe65",
+  "textSha256Of": "JSON.stringify(rows ordered by id as [sura, aya, translation, footnotes])"
+}

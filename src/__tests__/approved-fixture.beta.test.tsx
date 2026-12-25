@@ -109,6 +109,7 @@ describe('approved pilot record in the beta build — review-only UI stays hidde
   it('sources screen credits HifzLink once approved HifzLink records are bundled, but not the other candidate sources', async () => {
     const screen = await renderRouter({ sources: SourcesScreen }, { initialUrl: '/sources' });
     expect(screen.getByTestId('source-link-hifzlink')).toBeTruthy();
+    expect(screen.getByTestId('source-link-muyassar')).toBeTruthy();
     expect(screen.queryByTestId('source-link-quranpedia')).toBeNull();
     expect(screen.queryByTestId('source-link-waqar144')).toBeNull();
     expect(screen.queryByText(/مرشّحة للمراجعة/)).toBeNull();

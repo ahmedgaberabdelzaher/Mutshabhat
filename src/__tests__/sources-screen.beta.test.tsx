@@ -12,6 +12,7 @@ describe('Sources screen — beta build (review-only sources gated)', () => {
     const screen = await renderRouter({ sources: SourcesScreen }, { initialUrl: '/sources' });
     expect(screen.getByTestId('source-link-tanzil')).toBeTruthy();
     expect(screen.getByTestId('source-link-amiri')).toBeTruthy();
+    expect(screen.getByTestId('source-link-muyassar')).toBeTruthy();
     for (const key of ['quranpedia', 'waqar144', 'hifzlink']) {
       expect(screen.queryByTestId(`source-link-${key}`)).toBeNull();
     }
